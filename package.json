@@ -1,0 +1,11 @@
+{
+  "name": "one-drop-pages",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/obfuscate.mjs"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^4.1.1"
+  }
+}
