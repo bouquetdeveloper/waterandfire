@@ -32,6 +32,12 @@ jobs:
       - name: Obfuscate & Build
         run: npm run build
 
+      - name: Verify build output
+        run: test -s dist/index.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -46,8 +52,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/configure-pages@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish
         uses: actions/deploy-pages@v4
